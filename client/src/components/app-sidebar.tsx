@@ -30,7 +30,7 @@ export function AppSidebar() {
             <ChefHat className="w-4 h-4 text-primary-foreground" />
           </div>
           <div>
-            <h2 className="text-sm font-semibold text-sidebar-foreground">Family Meal Prep</h2>
+            <h2 className="text-sm font-semibold text-sidebar-foreground">Pinche Dieta Meal Prep</h2>
             <p className="text-xs text-muted-foreground">Plan together</p>
           </div>
         </div>

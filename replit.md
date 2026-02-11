@@ -1,4 +1,4 @@
-# Family Meal Prep
+# Pinche Dieta Meal Prep
 
 ## Overview
 A family meal prep planning application where family members can track food preferences (likes, dislikes, allergies) and portion sizes, get AI-powered recipe suggestions, and view a comparison spreadsheet of everyone's preferences.
