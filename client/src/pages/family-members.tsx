@@ -9,7 +9,8 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/hooks/use-toast";
-import { Plus, Trash2, UserPlus } from "lucide-react";
+import { Plus, Trash2, UserPlus, ChevronRight, Users } from "lucide-react";
+import { useLocation } from "wouter";
 import type { FamilyMember } from "@shared/schema";
 
 const AVATAR_COLORS = [
@@ -19,6 +20,7 @@ const AVATAR_COLORS = [
 
 export default function FamilyMembers() {
   const { toast } = useToast();
+  const [, navigate] = useLocation();
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
   const [selectedColor, setSelectedColor] = useState(AVATAR_COLORS[0]);
@@ -152,7 +154,12 @@ export default function FamilyMembers() {
       ) : members && members.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {members.map((member) => (
-            <Card key={member.id} className="hover-elevate" data-testid={`card-member-${member.id}`}>
+            <Card
+              key={member.id}
+              className="hover-elevate cursor-pointer"
+              data-testid={`card-member-${member.id}`}
+              onClick={() => navigate(`/member/${member.id}`)}
+            >
               <CardContent className="p-6">
                 <div className="flex items-center gap-4">
                   <Avatar className="w-12 h-12">
@@ -167,17 +174,23 @@ export default function FamilyMembers() {
                     <h3 className="font-semibold text-foreground truncate" data-testid={`text-member-name-${member.id}`}>
                       {member.name}
                     </h3>
-                    <p className="text-xs text-muted-foreground">Family Member</p>
+                    <p className="text-xs text-muted-foreground">Click to view preferences</p>
                   </div>
-                  <Button
-                    size="icon"
-                    variant="ghost"
-                    onClick={() => deleteMutation.mutate(member.id)}
-                    disabled={deleteMutation.isPending}
-                    data-testid={`button-delete-member-${member.id}`}
-                  >
-                    <Trash2 className="w-4 h-4 text-muted-foreground" />
-                  </Button>
+                  <div className="flex items-center gap-1">
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        deleteMutation.mutate(member.id);
+                      }}
+                      disabled={deleteMutation.isPending}
+                      data-testid={`button-delete-member-${member.id}`}
+                    >
+                      <Trash2 className="w-4 h-4 text-muted-foreground" />
+                    </Button>
+                    <ChevronRight className="w-4 h-4 text-muted-foreground" />
+                  </div>
                 </div>
               </CardContent>
             </Card>

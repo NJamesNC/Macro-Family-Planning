@@ -12,11 +12,13 @@ import FamilyMembers from "@/pages/family-members";
 import FoodPreferences from "@/pages/food-preferences";
 import Recipes from "@/pages/recipes";
 import Spreadsheet from "@/pages/spreadsheet";
+import MemberDetail from "@/pages/member-detail";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={FamilyMembers} />
+      <Route path="/member/:id" component={MemberDetail} />
       <Route path="/preferences" component={FoodPreferences} />
       <Route path="/recipes" component={Recipes} />
       <Route path="/spreadsheet" component={Spreadsheet} />

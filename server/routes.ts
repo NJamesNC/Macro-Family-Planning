@@ -42,6 +42,29 @@ export async function registerRoutes(
     }
   });
 
+  app.get("/api/family-members/:id", async (req, res) => {
+    try {
+      const member = await storage.getFamilyMember(parseInt(req.params.id));
+      if (!member) {
+        return res.status(404).json({ error: "Member not found" });
+      }
+      res.json(member);
+    } catch (error) {
+      console.error("Error fetching family member:", error);
+      res.status(500).json({ error: "Failed to fetch family member" });
+    }
+  });
+
+  app.get("/api/family-members/:id/preferences", async (req, res) => {
+    try {
+      const prefs = await storage.getFoodPreferencesByMember(parseInt(req.params.id));
+      res.json(prefs);
+    } catch (error) {
+      console.error("Error fetching member preferences:", error);
+      res.status(500).json({ error: "Failed to fetch preferences" });
+    }
+  });
+
   app.delete("/api/family-members/:id", async (req, res) => {
     try {
       await storage.deleteFamilyMember(parseInt(req.params.id));
