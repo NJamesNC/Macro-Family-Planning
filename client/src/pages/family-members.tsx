@@ -9,7 +9,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/hooks/use-toast";
-import { Plus, Trash2, UserPlus, ChevronRight, Users } from "lucide-react";
+import { Plus, UserPlus, ChevronRight, Users } from "lucide-react";
 import { useLocation } from "wouter";
 import type { FamilyMember } from "@shared/schema";
 
@@ -46,15 +46,6 @@ export default function FamilyMembers() {
     },
   });
 
-  const deleteMutation = useMutation({
-    mutationFn: async (id: number) => {
-      await apiRequest("DELETE", `/api/family-members/${id}`);
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/family-members"] });
-      toast({ title: "Member removed" });
-    },
-  });
 
   const getInitials = (name: string) => {
     return name
@@ -177,21 +168,7 @@ export default function FamilyMembers() {
                     </h3>
                     <p className="text-xs text-muted-foreground">Click to view preferences</p>
                   </div>
-                  <div className="flex items-center gap-1">
-                    <Button
-                      size="icon"
-                      variant="ghost"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        deleteMutation.mutate(member.id);
-                      }}
-                      disabled={deleteMutation.isPending}
-                      data-testid={`button-delete-member-${member.id}`}
-                    >
-                      <Trash2 className="w-4 h-4 text-muted-foreground" />
-                    </Button>
-                    <ChevronRight className="w-4 h-4 text-muted-foreground" />
-                  </div>
+                  <ChevronRight className="w-4 h-4 text-muted-foreground" />
                 </div>
               </CardContent>
             </Card>
