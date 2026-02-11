@@ -44,7 +44,6 @@ const PREFERENCE_OPTIONS = [
   { value: "allergy", label: "Allergy", icon: Ban, color: "text-orange-500 dark:text-orange-400" },
 ];
 
-const PORTION_SIZES = ["Small", "Medium", "Large", "Extra Large"];
 
 export default function MemberDetail() {
   const { toast } = useToast();
@@ -56,7 +55,7 @@ export default function MemberDetail() {
   const [foodName, setFoodName] = useState("");
   const [category, setCategory] = useState("Other");
   const [preference, setPreference] = useState("like");
-  const [portionSize, setPortionSize] = useState("Medium");
+  const [portionSize, setPortionSize] = useState("");
 
   const { data: member, isLoading: memberLoading } = useQuery<FamilyMember>({
     queryKey: ["/api/family-members", memberId],
@@ -98,7 +97,7 @@ export default function MemberDetail() {
       setFoodName("");
       setCategory("Other");
       setPreference("like");
-      setPortionSize("Medium");
+      setPortionSize("");
       toast({ title: "Food preference added!" });
     },
     onError: () => {
@@ -247,19 +246,15 @@ export default function MemberDetail() {
                   </div>
 
                   <div className="space-y-2">
-                    <Label>Portion Size</Label>
-                    <Select value={portionSize} onValueChange={setPortionSize}>
-                      <SelectTrigger data-testid="select-portion">
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {PORTION_SIZES.map((size) => (
-                          <SelectItem key={size} value={size}>
-                            {size}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                    <Label>Portion Size (grams)</Label>
+                    <Input
+                      type="number"
+                      min="1"
+                      placeholder="e.g., 150"
+                      value={portionSize}
+                      onChange={(e) => setPortionSize(e.target.value)}
+                      data-testid="input-portion"
+                    />
                   </div>
                 </div>
 
@@ -334,7 +329,7 @@ export default function MemberDetail() {
                       </Badge>
                       {pref.portionSize && (
                         <Badge variant="outline" className="text-xs">
-                          {pref.portionSize}
+                          {pref.portionSize}g
                         </Badge>
                       )}
                     </div>

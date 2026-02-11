@@ -187,7 +187,7 @@ export default function Spreadsheet() {
                                   {getPrefIcon(pref.preference)}
                                   {pref.portionSize && (
                                     <span className="text-[10px] text-muted-foreground">
-                                      {pref.portionSize}
+                                      {pref.portionSize}g
                                     </span>
                                   )}
                                 </div>
