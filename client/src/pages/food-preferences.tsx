@@ -58,10 +58,12 @@ export default function FoodPreferences() {
 
   const { data: members, isLoading: membersLoading } = useQuery<FamilyMember[]>({
     queryKey: ["/api/family-members"],
+    refetchInterval: 30000,
   });
 
   const { data: preferences, isLoading: prefsLoading } = useQuery<FoodPreference[]>({
     queryKey: ["/api/food-preferences"],
+    refetchInterval: 30000,
   });
 
   const createMutation = useMutation({

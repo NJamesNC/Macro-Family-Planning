@@ -27,6 +27,7 @@ export default function FamilyMembers() {
 
   const { data: members, isLoading } = useQuery<FamilyMember[]>({
     queryKey: ["/api/family-members"],
+    refetchInterval: 30000,
   });
 
   const createMutation = useMutation({

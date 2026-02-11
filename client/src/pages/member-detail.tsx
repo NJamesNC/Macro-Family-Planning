@@ -66,6 +66,7 @@ export default function MemberDetail() {
       return res.json();
     },
     enabled: memberId > 0,
+    refetchInterval: 30000,
   });
 
   const { data: preferences, isLoading: prefsLoading } = useQuery<FoodPreference[]>({
@@ -76,6 +77,7 @@ export default function MemberDetail() {
       return res.json();
     },
     enabled: memberId > 0,
+    refetchInterval: 30000,
   });
 
   const createMutation = useMutation({

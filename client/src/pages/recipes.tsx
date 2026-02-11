@@ -56,10 +56,12 @@ export default function Recipes() {
 
   const { data: members } = useQuery<FamilyMember[]>({
     queryKey: ["/api/family-members"],
+    refetchInterval: 30000,
   });
 
   const { data: savedRecipes, isLoading: recipesLoading } = useQuery<SavedRecipe[]>({
     queryKey: ["/api/saved-recipes"],
+    refetchInterval: 30000,
   });
 
   const generateMutation = useMutation({

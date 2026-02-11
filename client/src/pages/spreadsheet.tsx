@@ -19,6 +19,7 @@ export default function Spreadsheet() {
   const { data: members, isLoading: membersLoading } = useQuery<FamilyMember[]>(
     {
       queryKey: ["/api/family-members"],
+      refetchInterval: 30000,
     }
   );
 
@@ -26,6 +27,7 @@ export default function Spreadsheet() {
     FoodPreference[]
   >({
     queryKey: ["/api/food-preferences"],
+    refetchInterval: 30000,
   });
 
   const isLoading = membersLoading || prefsLoading;
